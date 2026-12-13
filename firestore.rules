@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Dynamic RBAC Helper Functions
+    // Replace admin@example.com with the bootstrap super-admin's Google account
+    // before deploying. Rules files cannot read environment variables.
+    function isSuperAdmin() {
+      return isAuthenticated() && 
+        (
+         (request.auth.token.email == "admin@example.com") ||
+         (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super-admin')
+        );
+    }
+
+    function getUserRole() {
+       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function hasPermission(permissionName) {
+      return isSuperAdmin() || 
+        (
+          isAuthenticated() &&
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved' &&
+          exists(/databases/$(database)/documents/roles/$(getUserRole())) &&
+          get(/databases/$(database)/documents/roles/$(getUserRole())).data.permissions[permissionName] == true
+        );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['name', 'category', 'description']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 200 &&
+             data.category is string && data.category.size() > 0 && data.category.size() < 100 &&
+             data.description is string && data.description.size() > 0 && data.description.size() < 2000;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'email', 'message']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 200 &&
+             isValidEmail(data.email) &&
+             data.message is string && data.message.size() > 0 && data.message.size() < 5000;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Role Management (Super Admin only creates/edits the blueprint rules)
+    match /roles/{roleId} {
+      allow read: if isAuthenticated();
+      allow write: if isSuperAdmin();
+    }
+
+    // Site Settings (Public Read, Modifiable by settings admins)
+    match /site_settings/{settingId} {
+      allow read: if true;
+      allow write: if hasPermission("can_manage_settings");
+    }
+
+    // Solutions (Public Read, Modifiable by solutions admins)
+    match /solutions/{solutionId} {
+      allow read: if true;
+      allow write: if hasPermission("can_manage_solutions");
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      // Allows fetching individual profiles by anyone in Admin view who has access
+      allow read: if isOwner(userId) || hasPermission("can_manage_users");
+      // New sign-ins may only create a pending profile. The bootstrap super-admin
+      // (matched by email in isSuperAdmin) is the one exception.
+      allow create: if isOwner(userId) && (
+                      isSuperAdmin() ||
+                      (request.resource.data.role == 'pending' && request.resource.data.status == 'pending')
+                    );
+      // Let Users update their own non-privileged info (like last login or photo).
+      // Let Managers update user profiles. Only Super Admin can grant "super-admin".
+      allow update: if (isOwner(userId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt', 'displayName', 'photoURL'])) 
+                    || (hasPermission("can_manage_users") && (request.resource.data.role != 'super-admin' || isSuperAdmin()));
+      allow delete: if isSuperAdmin();
+    }
+
+    // Products: Publicly readable, admin modifiable
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if hasPermission("can_manage_products");
+    }
+
+    // Leads: Only lead managers can read/delete. Public can create.
+    match /leads/{leadId} {
+      allow read, delete: if hasPermission("can_manage_leads");
+      allow create: if isValidLead(request.resource.data);
+      allow update: if false;
+    }
+
+    // Team: Publicly readable (displayed on About page). Only super-admin can write.
+    match /team/{memberId} {
+      allow read: if true;
+      allow create, update, delete: if isSuperAdmin();
+    }
+  }
+}

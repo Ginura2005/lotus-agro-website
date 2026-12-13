@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Homepage — highest priority, changes frequently -->
+  <url>
+    <loc>https://biotrend.co/</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://biotrend.co/logo.png</image:loc>
+      <image:title>Lotus Agro — Bio Trend Sri Lanka</image:title>
+      <image:caption>Lotus Agro provides advanced microbial biotechnology for agriculture and waste management in Sri Lanka</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://biotrend.co/Bio%20Trend%20logo.png</image:loc>
+      <image:title>Bio Trend Logo</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biotrend.co/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biotrend.co/"/>
+  </url>
+
+  <!-- About — brand identity, leadership -->
+  <url>
+    <loc>https://biotrend.co/about</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://biotrend.co/logo.png</image:loc>
+      <image:title>About Lotus Agro — Harindu Perera, CEO</image:title>
+    </image:image>
+  </url>
+
+  <!-- Technology — core product differentiator -->
+  <url>
+    <loc>https://biotrend.co/technology</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://biotrend.co/Bio%20Trend%20logo.png</image:loc>
+      <image:title>Bio Trend Microbial Technology Platform</image:title>
+    </image:image>
+  </url>
+
+  <!-- Agriculture Solutions -->
+  <url>
+    <loc>https://biotrend.co/agriculture</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Waste Management Solutions -->
+  <url>
+    <loc>https://biotrend.co/waste-management</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Solutions Registry — Consolidated -->
+  <url>
+    <loc>https://biotrend.co/solutions</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biotrend.co/solutions"/>
+    <xhtml:link rel="alternate" hreflang="si" href="https://biotrend.co/solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biotrend.co/solutions"/>
+  </url>
+
+  <!-- Marketplace — product listings -->
+  <url>
+    <loc>https://biotrend.co/marketplace</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Partner -->
+  <url>
+    <loc>https://biotrend.co/partner</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://biotrend.co/partner"/>
+    <xhtml:link rel="alternate" hreflang="si" href="https://biotrend.co/partner"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biotrend.co/partner"/>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://biotrend.co/contact</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
